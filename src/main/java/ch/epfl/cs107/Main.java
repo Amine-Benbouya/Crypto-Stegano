@@ -1,6 +1,7 @@
 package ch.epfl.cs107;
 
 // Ceci est une modification
+// amine est beau et on aura 6 dans le deuxieme projet
 
 import ch.epfl.cs107.crypto.Decrypt;
 import ch.epfl.cs107.crypto.Encrypt;
