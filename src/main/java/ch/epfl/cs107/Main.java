@@ -1,5 +1,7 @@
 package ch.epfl.cs107;
 
+// Ceci est une modification
+
 import ch.epfl.cs107.crypto.Decrypt;
 import ch.epfl.cs107.crypto.Encrypt;
 import ch.epfl.cs107.stegano.ImageSteganography;
