@@ -284,10 +284,10 @@ public final class Main {
 
     private static boolean testCBC(byte[] string, byte[] iv) {
         //Encoding with key
-        byte[] result = Encrypt.cbc(string, string);
+        byte[] result = Encrypt.cbc(string, iv);
 
         //Decoding with key
-        byte[] decryptedAsBytes = Decrypt.cbc(result, string);
+        byte[] decryptedAsBytes = Decrypt.cbc(result, iv);
         String decryptedAsString = Text.toString(decryptedAsBytes);
         //System.out.println("Decoded : " + decryptedAsString); // uncomment to debug
         return Arrays.equals(string, decryptedAsBytes);
