@@ -74,9 +74,9 @@ public final class Text {
     public static String toString(boolean[] bitArray) {
         assert bitArray.length % Byte.SIZE == 0;
         byte[] byteArray = new byte[bitArray.length/Byte.SIZE];
-        boolean[] byteBitArray = new boolean[Byte.SIZE];
-        for (int i = 0; i < bitArray.length/Byte.SIZE; ++i) {
-            for(int j = 0; j<Byte.SIZE; ++j){
+        boolean[] byteBitArray = new boolean[Byte.SIZE]; // Intermediate bit array that holds one byte at a time
+        for (int i = 0; i < bitArray.length/Byte.SIZE; ++i) { // Converts the bit array to a byte array
+            for(int j = 0; j<Byte.SIZE; ++j){ // sets byteBit Array to a slice of bitArray that holds a byte
                 byteBitArray[j] = bitArray[i*Byte.SIZE + j];
             }
             byteArray[i] = Bit.toByte(byteBitArray);
