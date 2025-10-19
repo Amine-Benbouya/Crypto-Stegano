@@ -36,8 +36,14 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInXthBit(int value, boolean m, int pos) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert pos>=0;
+        if (m==true) {
+            return value | (1 << pos);   // Met le bit à 1
+        } else {
+            return value & ~(1 << pos);  // Met le bit à 0
+        }
     }
+
 
     /**
      * Embed a bit in the "least significant bit" (LSB)
@@ -47,7 +53,9 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInLSB(int value, boolean m){
-        return Helper.fail("NOT IMPLEMENTED");
+        int x = value;
+        boolean v =m;
+        return embedInXthBit(x, v, 0);
     }
 
     /**
@@ -58,7 +66,16 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getXthBit(int value, int pos) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert pos>=0;
+        int x= pos;
+        if (pos>31){
+            int i = pos % 32;
+            x = i;
+        }
+        if (((value>>x)&1)==0){
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -68,7 +85,8 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getLSB(int value) {
-        return Helper.fail("NOT IMPLEMENTED");
+        int x = value;
+        return getXthBit(x, 0);
     }
 
     // ============================================================================================
@@ -92,8 +110,17 @@ public final class Bit {
      * @return bit array representation of the value
      */
     public static boolean[] toBitArray(byte value){
-        return Helper.fail("NOT IMPLEMENTED");
+        boolean[] array = new boolean[8];
+        for ( int i=0; i<8;++i){
+            array[7-i]=true;
+            if (((value>>i)& 0b1)==0){
+                array[7-i]= false;
+            }
+        }
+
+        return array;
     }
+
 
     /**
      * Convert a boolean array to a byte
@@ -112,7 +139,18 @@ public final class Bit {
      * @return the byte representation of the bit array
      */
     public static byte toByte(boolean[] bitArray){
-        return Helper.fail("NOT IMPLEMENTED");
-    }
+        assert bitArray.length == 8;
+        int o=-1;
+        for ( int i=0; i<8;++i){
+            o = (o<<1);
+            if (bitArray[i] == true){
+                o = (o|0b1);
+            }
 
+        }
+        return (byte) o;
+    }
 }
+
+
+
