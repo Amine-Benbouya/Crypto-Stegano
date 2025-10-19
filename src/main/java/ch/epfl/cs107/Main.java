@@ -57,7 +57,7 @@ public final class Main {
         assert testEmbedInLSB();
         assert testByteConversion();
         // ========== Test Text ==========
-        // assert testToBitArray();
+        assert testToBitArray();
         Helper.dialog("Tests", "Bit and Text manipulation passed");
         // ========== Test Image ==========
         //assert testConversionARGBInt();
@@ -152,6 +152,8 @@ public final class Main {
                 false, true, false, false, true, false, false};
         return Arrays.equals(computed, expected);
     }
+
+
 
     // ============================================================================================
     // ======================================== IMAGE =============================================
