@@ -1,16 +1,5 @@
 package ch.epfl.cs107.utils;
 
-import ch.epfl.cs107.Helper;
-
-import static ch.epfl.cs107.utils.Text.*;
-import static ch.epfl.cs107.utils.Image.*;
-import static ch.epfl.cs107.utils.Bit.*;
-import static ch.epfl.cs107.stegano.ImageSteganography.*;
-import static ch.epfl.cs107.stegano.TextSteganography.*;
-import static ch.epfl.cs107.crypto.Encrypt.*;
-import static ch.epfl.cs107.crypto.Decrypt.*;
-import static ch.epfl.cs107.Main.*;
-
 /**
  * <b>Task 1.1: </b>Utility class to manipulate bits
  *
@@ -36,8 +25,8 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInXthBit(int value, boolean m, int pos) {
-        assert pos>=0;
-        if (m==true) {
+        assert pos>=0 && pos <32;
+        if (m) {
             return value | (1 << pos);   // Met le bit à 1
         } else {
             return value & ~(1 << pos);  // Met le bit à 0
@@ -53,9 +42,7 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInLSB(int value, boolean m){
-        int x = value;
-        boolean v =m;
-        return embedInXthBit(x, v, 0);
+        return embedInXthBit(value, m, 0);
     }
 
     /**
@@ -66,16 +53,8 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getXthBit(int value, int pos) {
-        assert pos>=0;
-        int x= pos;
-        if (pos>31){
-            int i = pos % 32;
-            x = i;
-        }
-        if (((value>>x)&1)==0){
-            return false;
-        }
-        return true;
+        assert pos>=0 && pos <32;
+        return ((value >> pos) & 1) != 0;
     }
 
     /**
@@ -85,8 +64,7 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getLSB(int value) {
-        int x = value;
-        return getXthBit(x, 0);
+        return getXthBit(value, 0);
     }
 
     // ============================================================================================
@@ -112,10 +90,7 @@ public final class Bit {
     public static boolean[] toBitArray(byte value){
         boolean[] array = new boolean[8];
         for ( int i=0; i<8;++i){
-            array[7-i]=true;
-            if (((value>>i)& 0b1)==0){
-                array[7-i]= false;
-            }
+            array[7-i]= ((value >> i) & 0b1) != 0; // sets (7-i)th value to true if and only if ith bit is non-zero
         }
 
         return array;
@@ -140,15 +115,13 @@ public final class Bit {
      */
     public static byte toByte(boolean[] bitArray){
         assert bitArray.length == 8;
-        int o=-1;
-        for ( int i=0; i<8;++i){
-            o = (o<<1);
-            if (bitArray[i] == true){
-                o = (o|0b1);
-            }
-
+        int value =-1;
+        for (int i=0; i<8; ++i){
+            value = (value <<1);
+            if (bitArray[i])
+                value = (value |0b1); //sets ith bit to 1
         }
-        return (byte) o;
+        return (byte) value;
     }
 }
 
