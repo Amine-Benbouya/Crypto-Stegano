@@ -47,11 +47,11 @@ public final class Text {
      */
     public static boolean[] toBitArray(String str){
         byte[] strBytes = toBytes(str);
-        boolean[] result = new boolean[8*strBytes.length];
+        boolean[] result = new boolean[Byte.SIZE * strBytes.length];
         for(int i = 0; i<strBytes.length; ++i){ // Iterates over every byte
             boolean[] byteBitArray = Bit.toBitArray(strBytes[i]);
             for (int j = 0; j < byteBitArray.length; j++) { // Copies the byte to its target position in result
-                result[8*i+j] = byteBitArray[j];
+                result[Byte.SIZE*i+j] = byteBitArray[j];
             }
         }
         return result;
@@ -72,7 +72,16 @@ public final class Text {
      * @return <b>UTF-8 String</b> representation of the bit array
      */
     public static String toString(boolean[] bitArray) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert bitArray.length % Byte.SIZE == 0;
+        byte[] byteArray = new byte[bitArray.length/Byte.SIZE];
+        boolean[] byteBitArray = new boolean[Byte.SIZE];
+        for (int i = 0; i < bitArray.length/Byte.SIZE; ++i) {
+            for(int j = 0; j<Byte.SIZE; ++j){
+                byteBitArray[j] = bitArray[i*Byte.SIZE + j];
+            }
+            byteArray[i] = Bit.toByte(byteBitArray);
+        }
+        return Text.toString(byteArray);
     }
 
 }
