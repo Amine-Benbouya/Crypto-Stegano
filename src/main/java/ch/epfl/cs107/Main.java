@@ -58,6 +58,7 @@ public final class Main {
         assert testByteConversion();
         // ========== Test Text ==========
         assert testToBitArray();
+        assert testToString();
         Helper.dialog("Tests", "Bit and Text manipulation passed");
         // ========== Test Image ==========
         //assert testConversionARGBInt();
@@ -153,6 +154,16 @@ public final class Main {
         return Arrays.equals(computed, expected);
     }
 
+    private static boolean testToString(){
+        boolean[] testValue = {
+                true, true, false, false, false, false,
+                true, true, true, false, true, true,
+                false, true, false, false, false,
+                false, true, false, false, true, false, false};
+        String computed = Text.toString(testValue);
+        String expected = "ô$";
+        return computed.equals(expected);
+    }
 
 
     // ============================================================================================
