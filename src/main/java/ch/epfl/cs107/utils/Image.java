@@ -2,15 +2,6 @@ package ch.epfl.cs107.utils;
 
 import ch.epfl.cs107.Helper;
 
-import static ch.epfl.cs107.utils.Text.*;
-import static ch.epfl.cs107.utils.Image.*;
-import static ch.epfl.cs107.utils.Bit.*;
-import static ch.epfl.cs107.stegano.ImageSteganography.*;
-import static ch.epfl.cs107.stegano.TextSteganography.*;
-import static ch.epfl.cs107.crypto.Encrypt.*;
-import static ch.epfl.cs107.crypto.Decrypt.*;
-import static ch.epfl.cs107.Main.*;
-
 /**
  * <b>Task 1.3: </b>Utility class to manipulate ARGB images
  *
@@ -37,7 +28,7 @@ public final class Image {
      * @return packed value of the pixel
      */
     public static int argb(byte alpha, byte red, byte green, byte blue){
-        return Helper.fail("NOT IMPLEMENTED");
+        return (blue | (green<<8) | (red<<16) | (alpha<<24));
     }
 
     /**
@@ -47,17 +38,17 @@ public final class Image {
      * @return the alpha component of the pixel
      */
     public static byte alpha(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return (byte) (pixel>>>24);
     }
 
-    /**
+ ;   /**
      * Extract the red component of a given pixel
      *
      * @param pixel packed value of the pixel
      * @return the red component of the pixel
      */
     public static byte red(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return (byte) ((pixel>>>16) & (0xFF));
     }
 
     /**
@@ -67,7 +58,7 @@ public final class Image {
      * @return the green component of the pixel
      */
     public static byte green(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return (byte) ((pixel>>>8) & (0xFF));
     }
 
     /**
@@ -77,7 +68,9 @@ public final class Image {
      * @return the blue component of the pixel
      */
     public static byte blue(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return (byte) (pixel & 0xFF);
+
+
     }
 
     /**
@@ -87,7 +80,7 @@ public final class Image {
      * @return gray scaling of the given pixel
      */
     public static int gray(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return (Byte.toUnsignedInt(blue(pixel))+Byte.toUnsignedInt(red(pixel))+Byte.toUnsignedInt(green(pixel)))/3;
     }
 
     /**
@@ -98,7 +91,11 @@ public final class Image {
      * @return binary representation of a pixel
      */
     public static boolean binary(int gray, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert ((gray>=0)&&(gray<=255));
+        if (gray>=threshold){
+            return true;
+        }
+        return false;
     }
 
     // ============================================================================================

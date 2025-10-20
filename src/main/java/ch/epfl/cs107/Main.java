@@ -61,10 +61,10 @@ public final class Main {
         assert testToString();
         Helper.dialog("Tests", "Bit and Text manipulation passed");
         // ========== Test Image ==========
-        //assert testConversionARGBInt();
-        //assert testPixelToGray();
+        assert testConversionARGBInt();
+        assert testPixelToGray();
         //assert testGrayToBinary();
-        //assert testImageToGray();
+        // assert testImageToGray();
         //assert testGrayImageToBinary();
         //assert testImageFromGray();
         //assert testImageFromBinary();
