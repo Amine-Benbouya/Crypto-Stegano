@@ -109,18 +109,32 @@ public final class Image {
      * @return the gray scale version of the image
      */
     public static int[][] toGray(int[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        int [][] toG= new int [image.length][image[0].length];
+        for ( int i=0; i<image.length; ++i){
+            for ( int j=0; j<image[0].length;++j){
+                toG[i][j]=gray(image[i][j]);
+            }
+        }
+        return toG;
     }
 
     /**
      * Build the binary representation of an image from the gray scale version
-     *
+     *Gra
      * @param image Image in gray scale representation
      * @param threshold Threshold to consider
      * @return binary representation of the image
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert image.length!=0;
+        toGray(image);
+        boolean [][] bool= new boolean [image.length][image[0].length];
+        for ( int i=0; i<image.length; ++i){
+            for ( int j=0; j<image[0].length;++j){
+                bool[i][j]= binary(image[i][j], threshold);
+            }
+        }
+        return bool;
     }
 
     /**
@@ -130,7 +144,14 @@ public final class Image {
      * @return <b>gray ARGB</b> representation
      */
     public static int[][] fromGray(int[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert image.length>0;
+        int [][] pix = new int [image.length][image[0].length];
+        for (int i=0; i<image.length; ++i){
+            for ( int j=0; j<image[0].length;++j){
+                pix[i][j]= ((0xFF<<24)|(image[i][j]<<16)|(image[i][j]<<8)|(image[i][j]));
+            }
+        }
+        return pix;
     }
 
     /**
@@ -140,7 +161,17 @@ public final class Image {
      * @return <b>black and white ARGB</b> representation
      */
     public static int[][] fromBinary(boolean[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert image.length>0;
+        int [][] grayApprox = new int [image.length][image[0].length];
+        for ( int i=0; i<image.length;++i){
+            for ( int j=0; j<image[0].length;++j){
+                grayApprox[i][j]=0xff_00_00_00;
+                if (image[i][j]){
+                    grayApprox[i][j]=0xff_ff_ff_ff;
+                }
+            }
+        }
+        return grayApprox;
     }
 
 }
