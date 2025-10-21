@@ -35,7 +35,7 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] caesar(byte[] cipher, byte key) {
-        return Helper.fail("NOT IMPLEMENTED");
+        return Encrypt.caesar(cipher,(byte) -key);
     }
 
     // ============================================================================================
