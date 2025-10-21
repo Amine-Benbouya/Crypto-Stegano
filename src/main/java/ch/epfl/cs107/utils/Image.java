@@ -41,7 +41,7 @@ public final class Image {
         return (byte) (pixel>>>24);
     }
 
- ;   /**
+    /**
      * Extract the red component of a given pixel
      *
      * @param pixel packed value of the pixel
@@ -92,10 +92,7 @@ public final class Image {
      */
     public static boolean binary(int gray, int threshold){
         assert ((gray>=0)&&(gray<=255));
-        if (gray>=threshold){
-            return true;
-        }
-        return false;
+        return gray>=threshold;
     }
 
     // ============================================================================================
@@ -127,7 +124,6 @@ public final class Image {
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
         assert image.length!=0;
-        toGray(image);
         boolean [][] bool= new boolean [image.length][image[0].length];
         for ( int i=0; i<image.length; ++i){
             for ( int j=0; j<image[0].length;++j){
