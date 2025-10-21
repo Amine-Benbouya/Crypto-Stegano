@@ -1,15 +1,6 @@
 package ch.epfl.cs107.crypto;
 
-import ch.epfl.cs107.Helper;
-
-import static ch.epfl.cs107.utils.Text.*;
-import static ch.epfl.cs107.utils.Image.*;
-import static ch.epfl.cs107.utils.Bit.*;
-import static ch.epfl.cs107.stegano.ImageSteganography.*;
-import static ch.epfl.cs107.stegano.TextSteganography.*;
-import static ch.epfl.cs107.crypto.Encrypt.*;
-import static ch.epfl.cs107.crypto.Decrypt.*;
-import static ch.epfl.cs107.Main.*;
+import ch.epfl.cs107.utils.Text;
 
 /**
  * <b>Task 2: </b>Utility class to encrypt a given plain text.
@@ -74,7 +65,28 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] cbc(byte[] plainText, byte[] iv) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] cipher = new byte[plainText.length];
+        int blockCount = plainText.length/iv.length; // block count is the number of blocks that are the size of iv
+        byte[] plainTextBlock = new byte[iv.length];
+        byte[] cipherBlock = iv.clone();
+        for(int i = 0; i<blockCount; ++i){ // encrypts each block and adds it to the cipher
+            for (int j = 0; j < iv.length; j++) { // copies the elements of i-th block from plainText
+                plainTextBlock[j] = plainText[i*iv.length+j];
+            }
+            cipherBlock = oneTimePad(plainTextBlock,cipherBlock);
+            for (int j = 0; j < iv.length; j++) { // copies the ciphered result of the block in cipher
+                cipher[i*iv.length+j] = cipherBlock[j];
+            }
+        }
+        byte[] lastBlock = new byte[plainText.length % iv.length];
+        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from plainText
+            lastBlock[i]= plainText[blockCount*iv.length+i];
+        }
+        lastBlock = oneTimePad(lastBlock,cipherBlock);
+        for (int i = 0; i < lastBlock.length; i++) { // copies the ciphered result of the last block in cipher
+            cipher[blockCount*iv.length+i] = lastBlock[i];
+        }
+        return cipher;
     }
 
     // ============================================================================================

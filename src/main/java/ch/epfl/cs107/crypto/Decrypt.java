@@ -1,15 +1,6 @@
 package ch.epfl.cs107.crypto;
 
-import ch.epfl.cs107.Helper;
-
-import static ch.epfl.cs107.utils.Text.*;
-import static ch.epfl.cs107.utils.Image.*;
-import static ch.epfl.cs107.utils.Bit.*;
-import static ch.epfl.cs107.stegano.ImageSteganography.*;
-import static ch.epfl.cs107.stegano.TextSteganography.*;
-import static ch.epfl.cs107.crypto.Encrypt.*;
-import static ch.epfl.cs107.crypto.Decrypt.*;
-import static ch.epfl.cs107.Main.*;
+import ch.epfl.cs107.utils.Text;
 
 /**
  * <b>Task 2: </b>Utility class to decrypt a given cipher text.
@@ -67,7 +58,30 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] cbc(byte[] cipher, byte[] iv) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] plainText = new byte[cipher.length];
+        int blockCount = cipher.length/iv.length; // block count is the number of blocks that are the size of iv
+        byte[] cipherBlock = new byte[iv.length];
+        byte[] previousCipherBlock = iv.clone();
+        byte[] plainTextBlock;
+        for(int i = 0; i<blockCount; ++i){ // decrypts each block and adds it to the plainText
+            for (int j = 0; j < iv.length; j++) { // copies the elements of the i-th block from cipher
+                cipherBlock[j] = cipher[i*iv.length+j];
+            }
+            plainTextBlock = oneTimePad(cipherBlock, previousCipherBlock);
+            previousCipherBlock = cipherBlock.clone();
+            for (int j = 0; j < iv.length; j++) { // copies the decrypted result of the block in plainText
+                plainText[i*iv.length+j] = plainTextBlock[j];
+            }
+        }
+        byte[] lastBlock = new byte[cipher.length % iv.length];
+        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from cipher
+            lastBlock[i]= cipher[blockCount*iv.length+i];
+        }
+        lastBlock = oneTimePad(lastBlock, previousCipherBlock);
+        for (int i = 0; i < lastBlock.length; i++) { // copies the decrypted result of the last block in plainText
+            plainText[blockCount*iv.length+i] = lastBlock[i];
+        }
+        return plainText;
     }
 
     // ============================================================================================
