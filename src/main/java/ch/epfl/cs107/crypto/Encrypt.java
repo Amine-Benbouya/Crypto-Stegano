@@ -56,7 +56,11 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] vigenere(byte[] plainText, byte[] keyword) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] cipher = new byte[plainText.length];
+        for(int i = 0; i < plainText.length; ++i){
+            cipher[i] = (byte) (plainText[i] + keyword[i% keyword.length]);
+        }
+        return cipher;
     }
 
     // ============================================================================================

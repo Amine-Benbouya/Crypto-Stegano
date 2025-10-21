@@ -49,7 +49,11 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] vigenere(byte[] cipher, byte[] keyword) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] plainText = new byte[cipher.length];
+        for(int i = 0; i < plainText.length; ++i){
+            cipher[i] = (byte) (cipher[i] + keyword[i% keyword.length]);
+        }
+        return plainText;
     }
 
     // ============================================================================================
