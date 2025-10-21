@@ -36,7 +36,11 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] caesar(byte[] plainText, byte key) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] cipher = new byte[plainText.length];
+        for(int i = 0; i < plainText.length; ++i){
+            cipher[i] = (byte) (plainText[i] + key);
+        }
+        return cipher;
     }
 
     // ============================================================================================
