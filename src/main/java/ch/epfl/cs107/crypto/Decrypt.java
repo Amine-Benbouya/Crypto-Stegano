@@ -50,8 +50,8 @@ public final class Decrypt {
      */
     public static byte[] vigenere(byte[] cipher, byte[] keyword) {
         byte[] plainText = new byte[cipher.length];
-        for(int i = 0; i < plainText.length; ++i){
-            cipher[i] = (byte) (cipher[i] - keyword[i% keyword.length]);
+        for(int i = 0; i < cipher.length; ++i){
+            plainText[i] = (byte) (cipher[i] - keyword[i% keyword.length]);
         }
         return plainText;
     }
@@ -81,7 +81,7 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] xor(byte[] cipher, byte key) {
-        return Helper.fail("NOT IMPLEMENTED");
+        return Encrypt.xor(cipher,key);
     }
 
     // ============================================================================================
