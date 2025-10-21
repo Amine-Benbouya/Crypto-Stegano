@@ -51,7 +51,7 @@ public final class Decrypt {
     public static byte[] vigenere(byte[] cipher, byte[] keyword) {
         byte[] plainText = new byte[cipher.length];
         for(int i = 0; i < plainText.length; ++i){
-            cipher[i] = (byte) (cipher[i] + keyword[i% keyword.length]);
+            cipher[i] = (byte) (cipher[i] - keyword[i% keyword.length]);
         }
         return plainText;
     }
