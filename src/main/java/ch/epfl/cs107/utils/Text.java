@@ -64,6 +64,7 @@ public final class Text {
      * @return String representation using the {@link String} type
      */
     public static String toString(byte[] bytes) {
+
         return new String(bytes, StandardCharsets.UTF_8);
     }
 

@@ -80,10 +80,10 @@ public final class Main {
         testCrypto(message, key);
         Helper.dialog("Tests ", "Cryptography passed");
         // ========== Test Steganography Methods ==========
-        //assert testEmbedBWImage();
-        //assert testEmbedText();
-        //assert testImageSteganographyWithImages("the-starry-night");
-        //assert testRevealBitArray();
+        assert testEmbedBWImage();
+        assert testEmbedText();
+        assert testImageSteganographyWithImages("the-starry-night");
+        assert testRevealBitArray();
         Helper.dialog("Tests ", "ImageSteganography passed");
     }
 

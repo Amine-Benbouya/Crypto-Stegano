@@ -26,6 +26,7 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] caesar(byte[] cipher, byte key) {
+
         return Encrypt.caesar(cipher,(byte) -key);
     }
 
@@ -95,6 +96,7 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] xor(byte[] cipher, byte key) {
+
         return Encrypt.xor(cipher,key);
     }
 

@@ -35,7 +35,9 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert argbImage.length<=cover.length;
+        assert argbImage[0].length<=cover[0].length;
+        return embedBW(cover, toBinary(toGray(argbImage),threshold));
     }
 
     /**
@@ -46,7 +48,10 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert grayImage.length<=cover.length;
+        assert grayImage[0].length<=cover[0].length;
+        return embedBW(cover, toBinary(grayImage, threshold));
+
     }
 
     /**
@@ -56,7 +61,26 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedBW(int[][] cover, boolean[][] load){
-        return Helper.fail("NOT IMPLEMENTED");
+
+        assert load.length<=cover.length;
+        assert load[0].length<=cover[0].length;
+        int[][] coverModified = new int [cover.length][cover[0].length];
+        for ( int i=0; i<cover.length;++i) {
+            for (int j = 0; j < cover[0].length; ++j) {
+                coverModified[i][j] = cover[i][j];
+            }
+        }
+        for ( int i=0; i<load.length;++i){
+            for ( int j=0; j<load[0].length; ++j){
+                coverModified[i][j]= (coverModified[i][j]>>>1);
+                coverModified[i][j]= (coverModified[i][j]<<1);
+                if (load[i][j]){
+                    coverModified[i][j] = (coverModified[i][j]|0b1);
+                }
+            }
+        }
+        return coverModified;
+
     }
 
     // ============================================================================================
@@ -69,7 +93,14 @@ public final class ImageSteganography {
      * @return binary representation of the hidden image
      */
     public static boolean[][] revealBW(int[][] image) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert image.length!=0;
+        boolean [][] imageRevealed = new boolean [image.length][image[0].length];
+        for (int i=0; i<image.length; ++i){
+            for ( int j=0; j<image[0].length; ++j){
+                imageRevealed[i][j]= ((image[i][j]& 0b1) == 1);
+            }
+        }
+        return imageRevealed;
     }
 
 }
