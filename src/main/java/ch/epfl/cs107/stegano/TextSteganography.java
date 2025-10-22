@@ -114,6 +114,9 @@ public class TextSteganography {
 
     public static byte[] revealText(int[][] image) {
         assert image != null;
+        assert image.length>0;
+        assert image[0] != null;
+        assert image[0].length>0;
         return Bit.bitArrayToByteArray(revealBitArray(image));
     }
 
