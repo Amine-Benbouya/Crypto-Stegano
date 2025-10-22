@@ -107,7 +107,16 @@ public final class Image {
      * @return the gray scale version of the image
      */
     public static int[][] toGray(int[][] image){
-        int [][] toG= new int [image.length][image[0].length];
+        assert image != null;
+        if (image.length == 0)
+            return image;
+        if(image[0].length == 0)
+            return image;
+        for (int i = 0; i < image.length; i++) {
+            assert image[i] != null;
+            assert image[i].length == image[0].length;
+        }
+        int [][] toG = new int [image.length][image[0].length];
         for ( int i=0; i<image.length; ++i){
             for ( int j=0; j<image[0].length;++j){
                 toG[i][j]=gray(image[i][j]);
@@ -124,7 +133,15 @@ public final class Image {
      * @return binary representation of the image
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
-        assert image.length!=0;
+        assert image != null;
+        if (image.length == 0)
+            return new boolean[0][0];
+        if(image[0].length == 0)
+            return new boolean[image.length][0];
+        for (int i = 0; i < image.length; i++) {
+            assert image[i] != null;
+            assert image[i].length == image[0].length;
+        }
         boolean [][] bool= new boolean [image.length][image[0].length];
         for ( int i=0; i<image.length; ++i){
             for ( int j=0; j<image[0].length;++j){
