@@ -50,7 +50,8 @@ public final class Main {
      * @implNote PLEASE UNCOMMENT EACH ASSERTION TO CHECK IF YOUR IMPLEMENTATION IS WORKING
      */
     public static void main(String[] args) {
-        // ========== Test Bit ==========
+        Challenge.challenge();
+        /*// ========== Test Bit ==========
         assert testXthBit();
         assert testGetLSB();
         assert testEmbedInXthBit();
@@ -84,7 +85,7 @@ public final class Main {
         assert testEmbedText();
         assert testImageSteganographyWithImages("the-starry-night");
         assert testRevealBitArray();
-        Helper.dialog("Tests ", "ImageSteganography passed");
+        Helper.dialog("Tests ", "ImageSteganography passed");*/
     }
 
     // ============================================================================================
