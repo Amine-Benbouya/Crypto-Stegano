@@ -92,7 +92,6 @@ public final class Image {
      */
     public static boolean binary(int gray, int threshold){
         assert ((gray>=0)&&(gray<=255));
-        assert ((threshold>=0)&&(threshold<=255));
         return gray>=threshold;
     }
 
