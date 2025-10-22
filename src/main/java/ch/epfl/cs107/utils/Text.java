@@ -47,15 +47,7 @@ public final class Text {
      * @return <b>UTF-8</b> representation of the string in the <b>bit array</b> format
      */
     public static boolean[] toBitArray(String str){
-        byte[] strBytes = toBytes(str);
-        boolean[] result = new boolean[Byte.SIZE * strBytes.length];
-        for(int i = 0; i<strBytes.length; ++i){ // Iterates over every byte
-            boolean[] byteBitArray = Bit.toBitArray(strBytes[i]);
-            for (int j = 0; j < byteBitArray.length; j++) { // Copies the byte to its target position in result
-                result[Byte.SIZE*i+j] = byteBitArray[j];
-            }
-        }
-        return result;
+        return Bit.byteArrayToBitArray(toBytes(str));
     }
 
     /**

@@ -123,4 +123,22 @@ public final class Bit {
         }
         return (byte) value;
     }
+
+
+    /**
+     * Convert a byte array value to the bit array representation.
+     * @param byteArray byte array that should be converted
+     * @return bit array representation of the byte array
+     */
+    public static boolean[] byteArrayToBitArray(byte[] byteArray){
+        boolean[] result = new boolean[Byte.SIZE * byteArray.length];
+        for(int i = 0; i<byteArray.length; ++i){ // Iterates over every byte
+            boolean[] byteBitArray = Bit.toBitArray(byteArray[i]);
+            for (int j = 0; j < byteBitArray.length; j++) { // Copies the byte to its target position in result
+                result[Byte.SIZE*i+j] = byteBitArray[j];
+            }
+        }
+        return result;
+    }
+
 }
