@@ -61,7 +61,7 @@ public final class Decrypt {
      * @param iv the pad of size BLOCKSIZE we use to start the chain encoding
      * @return decoded message
      */
-    public static byte[] cbci(byte[] cipher, byte[] iv) {
+    public static byte[] cbc(byte[] cipher, byte[] iv) {
         assert cipher != null;
         assert iv != null;
         assert iv.length >0;
@@ -70,9 +70,39 @@ public final class Decrypt {
             for ( int i=0; i<cipher.length;++i){
                 ivCast[i]=iv[i];
             }
-            return cbc(cipher, ivCast);
+            return cbci(cipher, ivCast);
         }
-        return cbc(cipher, iv);
+        return cbci(cipher, iv);
+    }
+    public static byte[] cbci(byte[] cipher, byte[] iv){
+        byte[] plainText = new byte[cipher.length];
+        int blockCount = cipher.length/iv.length; // block count is the number of blocks that are the size of iv
+        byte[] cipherBlock = new byte[iv.length];
+        byte[] previousCipherBlock = iv.clone();
+        byte[] plainTextBlock;
+        for(int i = 0; i<blockCount; ++i){ // decrypts each block and adds it to the plainText
+            for (int j = 0; j < iv.length; j++) { // copies the elements of the i-th block from cipher
+                cipherBlock[j] = cipher[i*iv.length+j];
+            }
+            plainTextBlock = oneTimePad(cipherBlock, previousCipherBlock);
+            previousCipherBlock = cipherBlock.clone();
+            for (int j = 0; j < iv.length; j++) { // copies the decrypted result of the block in plainText
+                plainText[i*iv.length+j] = plainTextBlock[j];
+            }
+        }
+        byte[] lastBlock = new byte[cipher.length % iv.length];
+        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from cipher
+            lastBlock[i]= cipher[blockCount*iv.length+i];
+        }
+        byte[] lastBlockPad = new byte[plainText.length % iv.length];
+        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from the last block's cipher
+            lastBlockPad[i]= previousCipherBlock[blockCount*iv.length+i];
+        }
+        lastBlock = oneTimePad(lastBlock, lastBlockPad);
+        for (int i = 0; i < lastBlock.length; i++) { // copies the decrypted result of the last block in plainText
+            plainText[blockCount*iv.length+i] = lastBlock[i];
+        }
+        return plainText;
     }
 
     // ============================================================================================
@@ -103,37 +133,6 @@ public final class Decrypt {
     public static byte[] oneTimePad(byte[] cipher, byte[] pad) {
         assert (pad != null) && (cipher != null);
         return Encrypt.oneTimePad(cipher,pad);
-    }
-
-    public static byte[] cbc(byte[] cipher, byte[] iv){
-        byte[] plainText = new byte[cipher.length];
-        int blockCount = cipher.length/iv.length; // block count is the number of blocks that are the size of iv
-        byte[] cipherBlock = new byte[iv.length];
-        byte[] previousCipherBlock = iv.clone();
-        byte[] plainTextBlock;
-        for(int i = 0; i<blockCount; ++i){ // decrypts each block and adds it to the plainText
-            for (int j = 0; j < iv.length; j++) { // copies the elements of the i-th block from cipher
-                cipherBlock[j] = cipher[i*iv.length+j];
-            }
-            plainTextBlock = oneTimePad(cipherBlock, previousCipherBlock);
-            previousCipherBlock = cipherBlock.clone();
-            for (int j = 0; j < iv.length; j++) { // copies the decrypted result of the block in plainText
-                plainText[i*iv.length+j] = plainTextBlock[j];
-            }
-        }
-        byte[] lastBlock = new byte[cipher.length % iv.length];
-        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from cipher
-            lastBlock[i]= cipher[blockCount*iv.length+i];
-        }
-        byte[] lastBlockPad = new byte[plainText.length % iv.length];
-        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from the last block's cipher
-            lastBlockPad[i]= previousCipherBlock[blockCount*iv.length+i];
-        }
-        lastBlock = oneTimePad(lastBlock, lastBlockPad);
-        for (int i = 0; i < lastBlock.length; i++) { // copies the decrypted result of the last block in plainText
-            plainText[blockCount*iv.length+i] = lastBlock[i];
-        }
-        return plainText;
     }
 
 }
