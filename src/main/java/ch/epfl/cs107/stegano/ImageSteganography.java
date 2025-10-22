@@ -1,6 +1,7 @@
 package ch.epfl.cs107.stegano;
 
 import ch.epfl.cs107.Helper;
+import ch.epfl.cs107.utils.Bit;
 
 import static ch.epfl.cs107.utils.Text.*;
 import static ch.epfl.cs107.utils.Image.*;
@@ -37,7 +38,7 @@ public final class ImageSteganography {
     public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){
         assert argbImage.length<=cover.length;
         assert argbImage[0].length<=cover[0].length;
-        return embedBW(cover, toBinary(toGray(argbImage),threshold));
+        return embedGray(cover,toGray(argbImage),threshold);
     }
 
     /**
@@ -51,7 +52,6 @@ public final class ImageSteganography {
         assert grayImage.length<=cover.length;
         assert grayImage[0].length<=cover[0].length;
         return embedBW(cover, toBinary(grayImage, threshold));
-
     }
 
     /**
@@ -72,11 +72,7 @@ public final class ImageSteganography {
         }
         for ( int i=0; i<load.length;++i){
             for ( int j=0; j<load[0].length; ++j){
-                coverModified[i][j]= (coverModified[i][j]>>>1);
-                coverModified[i][j]= (coverModified[i][j]<<1);
-                if (load[i][j]){
-                    coverModified[i][j] = (coverModified[i][j]|0b1);
-                }
+                coverModified[i][j] = Bit.embedInLSB(coverModified[i][j],load[i][j]);
             }
         }
         return coverModified;
@@ -97,7 +93,7 @@ public final class ImageSteganography {
         boolean [][] imageRevealed = new boolean [image.length][image[0].length];
         for (int i=0; i<image.length; ++i){
             for ( int j=0; j<image[0].length; ++j){
-                imageRevealed[i][j]= ((image[i][j]& 0b1) == 1);
+                imageRevealed[i][j] = getLSB(image[i][j]);
             }
         }
         return imageRevealed;
