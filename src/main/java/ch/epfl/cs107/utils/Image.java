@@ -109,12 +109,12 @@ public final class Image {
         assert image != null;
         if (image.length == 0)
             return image;
-        if(image[0].length == 0)
-            return image;
         for (int i = 0; i < image.length; i++) {
             assert image[i] != null;
             assert image[i].length == image[0].length;
         }
+        if(image[0].length == 0)
+            return image;
         int [][] toG = new int [image.length][image[0].length];
         for ( int i=0; i<image.length; ++i){
             for ( int j=0; j<image[0].length;++j){
