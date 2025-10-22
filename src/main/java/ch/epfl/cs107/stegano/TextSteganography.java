@@ -38,14 +38,21 @@ public class TextSteganography {
      * @return ARGB image with the message embedded
      */
     public static int[][] embedBitArray(int[][] cover, boolean[] message) {
+        assert cover != null;
         assert cover.length>0;
+        assert message != null;
+        for (int i = 0; i < cover.length; i++) {
+            assert cover[i] != null;
+            assert cover[i].length == cover[0].length;
+        }
+        if(message.length == 0)
+            return cover;
         int[][] coverString = new int[cover.length][cover[0].length];
         for (int i = 0; i < cover.length; ++i) {
             for (int j = 0; j < cover[0].length; ++j) {
                 coverString[i][j] = cover[i][j];
             }
         }
-
         int X = 0;
         for (int i = 0; i < cover.length; ++i) {
             for (int j = 0; j < cover[0].length; ++j) {
@@ -64,12 +71,19 @@ public class TextSteganography {
      * @return extracted message
      */
     public static boolean[] revealBitArray(int[][] image) {
-        assert image.length>0;
-
+        assert image != null;
+        for (int i = 0; i < image.length; i++) {
+            assert image[i] != null;
+            assert image[i].length == image[0].length;
+        }
+        if(image.length == 0)
+            return new boolean[0];
+        if(image[0].length == 0)
+            return new boolean[0];
         boolean[] Array = new boolean [image.length*image[0].length];
         for (int i=0; i<image.length;++i){
             for ( int j=0; j<image[0].length; ++j){
-                Array[i* image.length+j]= Bit.getLSB(image[i][j]);
+                Array[i* image[0].length+j]= Bit.getLSB(image[i][j]);
             }
         }
         return Array;
@@ -88,7 +102,6 @@ public class TextSteganography {
      * @return ARGB image with the message embedded
      */
     public static int[][] embedText(int[][] cover, byte[] message) {
-        assert cover.length>0;
         return embedBitArray(cover,Bit.byteArrayToBitArray(message));
     }
 

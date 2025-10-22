@@ -27,6 +27,7 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] caesar(byte[] plainText, byte key) {
+        assert plainText != null;
         byte[] cipher = new byte[plainText.length];
         for(int i = 0; i < plainText.length; ++i){
             cipher[i] = (byte) (plainText[i] + key);
@@ -47,6 +48,9 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] vigenere(byte[] plainText, byte[] keyword) {
+        assert plainText != null;
+        assert keyword != null;
+        assert keyword.length > 0;
         byte[] cipher = new byte[plainText.length];
         for(int i = 0; i < plainText.length; ++i){
             cipher[i] = (byte) (plainText[i] + keyword[i% keyword.length]);
@@ -65,6 +69,9 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] cbc(byte[] plainText, byte[] iv) {
+        assert plainText != null;
+        assert iv != null;
+        assert iv.length >0;
         byte[] cipher = new byte[plainText.length];
         int blockCount = plainText.length/iv.length; // block count is the number of blocks that are the size of iv
         byte[] plainTextBlock = new byte[iv.length];
@@ -82,7 +89,11 @@ public final class Encrypt {
         for (int i = 0; i < lastBlock.length; i++) {//copies the last block from plainText
             lastBlock[i]= plainText[blockCount*iv.length+i];
         }
-        lastBlock = oneTimePad(lastBlock,cipherBlock);
+        byte[] lastBlockPad = new byte[plainText.length % iv.length];
+        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from the last block's cipher
+            lastBlockPad[i]= cipherBlock[blockCount*iv.length+i];
+        }
+        lastBlock = oneTimePad(lastBlock,lastBlockPad);
         for (int i = 0; i < lastBlock.length; i++) { // copies the ciphered result of the last block in cipher
             cipher[blockCount*iv.length+i] = lastBlock[i];
         }
@@ -100,6 +111,7 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] xor(byte[] plainText, byte key) {
+        assert plainText != null;
         byte[] cipher = new byte[plainText.length];
         for(int i = 0; i < plainText.length; ++i){
             cipher[i] = (byte) (plainText[i]^key);
@@ -119,7 +131,8 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] oneTimePad(byte[] plainText, byte[] pad) {
-        assert pad.length>=plainText.length;
+        assert plainText != null;
+        assert pad.length==plainText.length;
         byte[] cipher = new byte[plainText.length];
         for(int i = 0; i < plainText.length; ++i){
             cipher[i] = (byte) (plainText[i]^pad[i]);
