@@ -41,6 +41,9 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] vigenere(byte[] cipher, byte[] keyword) {
+        assert cipher != null;
+        assert keyword != null;
+        assert keyword.length >0;
         byte[] plainText = new byte[cipher.length];
         for(int i = 0; i < cipher.length; ++i){
             plainText[i] = (byte) (cipher[i] - keyword[i% keyword.length]);
@@ -59,6 +62,9 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] cbc(byte[] cipher, byte[] iv) {
+        assert cipher != null;
+        assert iv != null;
+        assert iv.length >0;
         byte[] plainText = new byte[cipher.length];
         int blockCount = cipher.length/iv.length; // block count is the number of blocks that are the size of iv
         byte[] cipherBlock = new byte[iv.length];
@@ -78,7 +84,11 @@ public final class Decrypt {
         for (int i = 0; i < lastBlock.length; i++) {//copies the last block from cipher
             lastBlock[i]= cipher[blockCount*iv.length+i];
         }
-        lastBlock = oneTimePad(lastBlock, previousCipherBlock);
+        byte[] lastBlockPad = new byte[plainText.length % iv.length];
+        for (int i = 0; i < lastBlock.length; i++) {//copies the last block from the last block's cipher
+            lastBlockPad[i]= previousCipherBlock[blockCount*iv.length+i];
+        }
+        lastBlock = oneTimePad(lastBlock, lastBlockPad);
         for (int i = 0; i < lastBlock.length; i++) { // copies the decrypted result of the last block in plainText
             plainText[blockCount*iv.length+i] = lastBlock[i];
         }

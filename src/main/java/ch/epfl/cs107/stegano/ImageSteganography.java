@@ -36,8 +36,6 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){
-        assert argbImage.length<=cover.length;
-        assert argbImage[0].length<=cover[0].length;
         return embedGray(cover,toGray(argbImage),threshold);
     }
 
@@ -49,8 +47,6 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
-        assert grayImage.length<=cover.length;
-        assert grayImage[0].length<=cover[0].length;
         return embedBW(cover, toBinary(grayImage, threshold));
     }
 
@@ -61,7 +57,18 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedBW(int[][] cover, boolean[][] load){
-
+        assert  load != null;
+        assert cover != null;
+        assert load.length>0;
+        assert cover.length>0;
+        for (int i = 0; i < load.length; i++) {
+            assert load[i] != null;
+            assert load[i].length == load[0].length;
+        }
+        for (int i = 0; i < cover.length; i++) {
+            assert cover[i] != null;
+            assert cover[i].length == cover[0].length;
+        }
         assert load.length<=cover.length;
         assert load[0].length<=cover[0].length;
         int[][] coverModified = new int [cover.length][cover[0].length];
@@ -89,7 +96,12 @@ public final class ImageSteganography {
      * @return binary representation of the hidden image
      */
     public static boolean[][] revealBW(int[][] image) {
-        assert image.length!=0;
+        assert image !=null;
+        assert image.length>0;
+        for (int i = 0; i < image.length; i++) {
+            assert image[i] != null;
+            assert image[i].length == image[0].length;
+        }
         boolean [][] imageRevealed = new boolean [image.length][image[0].length];
         for (int i=0; i<image.length; ++i){
             for ( int j=0; j<image[0].length; ++j){
