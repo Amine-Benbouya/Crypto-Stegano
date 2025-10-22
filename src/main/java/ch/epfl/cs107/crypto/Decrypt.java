@@ -65,16 +65,13 @@ public final class Decrypt {
         assert cipher != null;
         assert iv != null;
         assert iv.length >0;
-        if (iv.length>cipher.length){
-            byte[] ivCast = new byte [cipher.length];
-            for ( int i=0; i<cipher.length;++i){
-                ivCast[i]=iv[i];
+        if (iv.length>cipher.length) {
+            byte[] ivCast = new byte[cipher.length];
+            for (int i = 0; i < cipher.length; ++i) {
+                ivCast[i] = iv[i];
             }
-            return cbci(cipher, ivCast);
+            iv = ivCast;
         }
-        return cbci(cipher, iv);
-    }
-    public static byte[] cbci(byte[] cipher, byte[] iv){
         byte[] plainText = new byte[cipher.length];
         int blockCount = cipher.length/iv.length; // block count is the number of blocks that are the size of iv
         byte[] cipherBlock = new byte[iv.length];

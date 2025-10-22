@@ -72,6 +72,13 @@ public final class Encrypt {
         assert plainText != null;
         assert iv != null;
         assert iv.length >0;
+        if (iv.length>plainText.length) {
+            byte[] ivCast = new byte[plainText.length];
+            for (int i = 0; i < plainText.length; ++i) {
+                ivCast[i] = iv[i];
+            }
+            iv = ivCast;
+        }
         byte[] cipher = new byte[plainText.length];
         int blockCount = plainText.length/iv.length; // block count is the number of blocks that are the size of iv
         byte[] plainTextBlock = new byte[iv.length];
