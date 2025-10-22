@@ -24,6 +24,7 @@ public class Challenge {
      * @return the flag in the format FLAG{********}
      */
     public static String challenge(){
-        return Helper.fail("NOT IMPLEMENTED");
+        String flag = "";
+        return "FLAG{" + flag + "}";
     }
 }
