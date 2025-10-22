@@ -114,7 +114,7 @@ public final class Bit {
      * @return the byte representation of the bit array
      */
     public static byte toByte(boolean[] bitArray){
-        assert bitArray.length == 8;
+        assert bitArray.length == Byte.SIZE;
         int value =-1;
         for (int i=0; i<8; ++i){
             value = (value <<1);
@@ -147,7 +147,6 @@ public final class Bit {
      * @return bit array representation of the byte array
      */
     public static byte[] bitArrayToByteArray(boolean[] bitArray){
-        assert bitArray.length % Byte.SIZE == 0;
         byte[] byteArray = new byte[bitArray.length/Byte.SIZE];
         boolean[] byteBitArray = new boolean[Byte.SIZE]; // Intermediate bit array that holds one byte at a time
         for (int i = 0; i < bitArray.length/Byte.SIZE; ++i) { // Converts the bit array to a byte array

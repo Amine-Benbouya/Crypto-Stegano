@@ -47,6 +47,7 @@ public final class Text {
      * @return <b>UTF-8</b> representation of the string in the <b>bit array</b> format
      */
     public static boolean[] toBitArray(String str){
+        assert str != null;
         return Bit.byteArrayToBitArray(toBytes(str));
     }
 
@@ -66,6 +67,7 @@ public final class Text {
      * @return <b>UTF-8 String</b> representation of the bit array
      */
     public static String toString(boolean[] bitArray) {
+        assert bitArray != null;
         return Text.toString(Bit.bitArrayToByteArray(bitArray));
     }
 
