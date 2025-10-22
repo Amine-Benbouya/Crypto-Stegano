@@ -182,7 +182,15 @@ public final class Image {
      * @return <b>black and white ARGB</b> representation
      */
     public static int[][] fromBinary(boolean[][] image){
-        assert image.length>0;
+        assert image != null;
+        if (image.length == 0)
+            return new int[0][0];
+        for (int i = 0; i < image.length; i++) {
+            assert image[i] != null;
+            assert image[i].length == image[0].length;
+        }
+        if(image[0].length == 0)
+            return new int[image.length][0];
         int [][] grayApprox = new int [image.length][image[0].length];
         for ( int i=0; i<image.length;++i){
             for ( int j=0; j<image[0].length;++j){
