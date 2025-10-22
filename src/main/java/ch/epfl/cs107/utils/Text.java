@@ -36,7 +36,6 @@ public final class Text {
      * @return bytes representation of the String in the <b>UTF-8</b> format
      */
     public static byte[] toBytes(String str){
-
         return str.getBytes(StandardCharsets.UTF_8);
     }
 
@@ -57,7 +56,7 @@ public final class Text {
      * @return String representation using the {@link String} type
      */
     public static String toString(byte[] bytes) {
-
+        assert  bytes != null;
         return new String(bytes, StandardCharsets.UTF_8);
     }
 

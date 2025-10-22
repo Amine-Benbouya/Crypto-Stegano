@@ -102,6 +102,7 @@ public class TextSteganography {
      * @return ARGB image with the message embedded
      */
     public static int[][] embedText(int[][] cover, byte[] message) {
+        assert (cover != null) && (message != null);
         return embedBitArray(cover,Bit.byteArrayToBitArray(message));
     }
 
@@ -110,7 +111,9 @@ public class TextSteganography {
      * @param image Image to extract from
      * @return extracted message
      */
+
     public static byte[] revealText(int[][] image) {
+        assert image != null;
         return Bit.bitArrayToByteArray(revealBitArray(image));
     }
 
