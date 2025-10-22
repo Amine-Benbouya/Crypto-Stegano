@@ -34,7 +34,7 @@ public class Challenge {
     }
     public static void hint2(){
         String hint2;
-        byte[] byteArray = Helper.read("challenge"+ File.separator +"hint2.txt");
+        byte[] byteArray = Text.toBytes("›ãž¢‹ÞÐÐØÞ‹ÛÐÝÑÐÎß‹ÓÐÝÐ™™™");
         hint2 = Text.toString(byteArray);
         for (int i = 0; i < 256; i++) {
             System.out.println("xor with " + i + " : \n" + Text.toString(Decrypt.xor(byteArray,(byte)i)));
