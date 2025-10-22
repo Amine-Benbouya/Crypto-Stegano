@@ -96,7 +96,7 @@ public final class Decrypt {
         }
         byte[] lastBlockPad = new byte[plainText.length % iv.length];
         for (int i = 0; i < lastBlock.length; i++) {//copies the last block from the last block's cipher
-            lastBlockPad[i]= previousCipherBlock[blockCount*iv.length+i];
+            lastBlockPad[i]= previousCipherBlock[i];
         }
         lastBlock = oneTimePad(lastBlock, lastBlockPad);
         for (int i = 0; i < lastBlock.length; i++) { // copies the decrypted result of the last block in plainText

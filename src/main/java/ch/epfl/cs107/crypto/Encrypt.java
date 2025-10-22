@@ -101,7 +101,7 @@ public final class Encrypt {
         }
         byte[] lastBlockPad = new byte[plainText.length % iv.length];
         for (int i = 0; i < lastBlock.length; i++) {//copies the last block from the last block's cipher
-            lastBlockPad[i]= cipherBlock[blockCount*iv.length+i];
+            lastBlockPad[i]= cipherBlock[i];
         }
         lastBlock = oneTimePad(lastBlock,lastBlockPad);
         for (int i = 0; i < lastBlock.length; i++) { // copies the ciphered result of the last block in cipher
