@@ -4,10 +4,10 @@ import ch.epfl.cs107.crypto.Decrypt;
 import ch.epfl.cs107.crypto.Encrypt;
 import ch.epfl.cs107.stegano.ImageSteganography;
 import ch.epfl.cs107.stegano.TextSteganography;
+import ch.epfl.cs107.utils.Image;
 import ch.epfl.cs107.utils.Text;
 
 import java.io.File;
-import java.lang.reflect.Array;
 import java.util.Arrays;
 
 /**
@@ -37,16 +37,15 @@ public class Challenge {
         return "FLAG{" + flag + "}";
     }
     public static void hint2(){
-        int[][] image = Helper.readImage("challenge" + File.separator + "image1.png");
+        int[][] image = Helper.readImage("challenge" + File.separator + "image2.png");
         byte[] byteArray = TextSteganography.revealText(image);
-        byte[] iv1 = Arrays.copyOfRange(byteArray,120,137);
-        byteArray = Decrypt.vigenere(byteArray,Text.toBytes("c4Ptur37hEfL46"));
-        byte[] iv3 = Decrypt.vigenere(iv1,Text.toBytes("c4Ptur37hEfL46"));
-        byte[] iv2 = Arrays.copyOfRange(byteArray,120,137);
-        String str1 = Text.toString(iv1);
-        String str2 = Text.toString(iv2);
-        String str3 = Text.toString(iv3);
-        System.out.println("IV 1: " + str1 + "\n IV2 : " + str2 + "\n IV3 : " + str3);
+//        byteArray = Decrypt.caesar(byteArray,(byte)107);
+//        byteArray = Decrypt.xor(byteArray,(byte)0x37);
+//        byteArray = Decrypt.vigenere(byteArray,Text.toBytes("c4Ptur37hEfL46"));
+//        byteArray = Arrays.copyOfRange(byteArray,120,137);
+        byteArray = Decrypt.cbc(byteArray,Text.toBytes("uV9L2k!dA4rT0N"));
+        String str = Text.toString(byteArray);
+        System.out.println(str);
 
 
     }
