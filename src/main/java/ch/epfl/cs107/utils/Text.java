@@ -2,6 +2,7 @@ package ch.epfl.cs107.utils;
 
 import ch.epfl.cs107.Helper;
 
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 import static ch.epfl.cs107.utils.Text.*;
@@ -36,7 +37,7 @@ public final class Text {
      * @return bytes representation of the String in the <b>UTF-8</b> format
      */
     public static byte[] toBytes(String str){
-        return str.getBytes(StandardCharsets.UTF_8);
+        return str.getBytes(Charset.forName("windows-1252"));
     }
 
     /**
@@ -57,7 +58,7 @@ public final class Text {
      */
     public static String toString(byte[] bytes) {
         assert  bytes != null;
-        return new String(bytes, StandardCharsets.UTF_8);
+        return new String(bytes, Charset.forName("windows-1252"));
     }
 
     /**
